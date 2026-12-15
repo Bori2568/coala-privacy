@@ -332,6 +332,30 @@
   @media (max-width: 560px) {
     nav.toc ol { columns: 1; }
     .page { padding: 44px 18px 72px; }
+
+    /* 좁은 화면에서는 2단 표가 칸마다 절반 너비로 줄어들어 문장이 세로로
+       길게 끊겨 읽기 불편해지므로, 표를 "라벨 → 내용" 카드형으로 쌓아
+       보여줍니다. */
+    table.data-table, table.data-table tbody, table.data-table tr, table.data-table td {
+      display: block;
+      width: 100%;
+    }
+    table.data-table thead { display: none; }
+    table.data-table tr {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    table.data-table tr:first-child { padding-top: 0; }
+    table.data-table td {
+      border: none;
+      padding: 2px 0;
+      white-space: normal;
+    }
+    table.data-table td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
   }
 </style>
 
